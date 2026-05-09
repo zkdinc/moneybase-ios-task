@@ -1,0 +1,53 @@
+included:
+  - Packages/Core/Sources
+  - Packages/Domain/Sources
+  - Packages/Data/Sources
+  - Packages/Presentation/Sources
+  - MoneyBaseiOSTask
+
+excluded:
+  - MoneyBaseiOSTask/GeneratedSecrets.swift
+  - "**/.build"
+
+disabled_rules:
+  - trailing_whitespace        # editor handles this
+  - todo                       # TODOs are tracked in issues, not lint
+
+opt_in_rules:
+  - force_unwrapping           # flag all force-unwraps
+  - empty_count                # prefer isEmpty over count == 0
+  - closure_spacing            # { expr } not {expr}
+  - overridden_super_call      # always call super in lifecycle methods
+  - redundant_nil_coalescing   # flag ?? nil patterns
+  - attributes                 # @attributes on their own line
+
+# ---- Thresholds ----
+
+function_body_length:
+  warning: 40
+  error: 60
+
+type_body_length:
+  warning: 200
+  error: 350
+
+file_length:
+  warning: 300
+  error: 500
+  ignore_comment_only_lines: true
+
+cyclomatic_complexity:
+  warning: 10
+  error: 15
+
+nesting:
+  type_level:
+    warning: 2
+  function_level:
+    warning: 3
+
+line_length:
+  warning: 120
+  error: 160
+  ignores_comments: true
+  ignores_urls: true
